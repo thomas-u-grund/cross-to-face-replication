@@ -205,8 +205,10 @@ decline in 36% of draws.
 | 5-year bins, producer named | 47.4% | 22.6% | −24.8 | 85.2% | 17 | 90,756 |
 | 5-year bins, producer not named | 41.5% | 18.1% | −23.4 | 80.0% | 23 | 1,012,782 |
 | Balanced panel, 17 outlets | 45.3% | 18.1% | −27.2 | 80.6% | 6 | 231,560 |
-| Balanced panel, outlet weights fixed | 41.0% | 19.4% | −21.6 | 76.1% | 6 | |
-| Decomposed within each outlet | | | −20.9 | 74.6% | 6 | |
+| Balanced panel, outlet weights fixed | 41.0% | 19.4% | −21.6 | 76.1% | 6 | 231,560 |
+| Decomposed within each outlet | | | −20.9 | 74.6% | 6 | 231,560 |
+
+n: notices in the strata kept, both endpoints; the two excluded portals are dropped.
 
 Across the 13 rows, the within-strata share ranges from 74.6% to 85.2%. When producers
 are named, the iconography gap between named and not named is 6.0 points in 2010
