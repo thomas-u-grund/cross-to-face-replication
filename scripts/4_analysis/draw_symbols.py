@@ -53,7 +53,7 @@ def main():
             ax.set_ylim(1.08 * im.height, -0.08 * im.height)
             ax.set_aspect("equal", adjustable="datalim")
         fig.text(0.015, 0.73 - 0.47 * r, row, rotation=90, ha="left", va="center",
-                 fontsize=10.5, fontweight="bold", color="#2C4A6E")
+                 fontsize=10.5, fontweight="bold", color="#000000")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     fig.savefig(OUT, dpi=200, facecolor="white", bbox_inches="tight")
 
