@@ -27,6 +27,7 @@ def year_of(s):
 
 def main(vdir, out):
     agg = collections.defaultdict(collections.Counter)
+    ages = collections.Counter()        # (publisher, age at death) -> notices
     for vf in sorted(glob.glob(f"{vdir}/*/vision_*.csv")):
         pub = os.path.basename(os.path.dirname(vf))
         year = int(os.path.basename(vf)[7:11])
@@ -57,6 +58,7 @@ def main(vdir, out):
                 if dy is not None and dy >= by:
                     a["age_n"] += 1
                     a["age_sum"] += dy - by
+                    ages[(pub, dy - by)] += 1
         print(f"  {pub:<32}{year}", flush=True)
     cols = ["n", "relig", "cath_rit", "portrait", "age_n", "age_sum"]
     with open(out, "w", newline="") as fh:
@@ -64,6 +66,11 @@ def main(vdir, out):
         w.writerow(["publisher", "year", "genre", "birth5", "has_producer", "died_this_year"] + cols)
         for k, a in sorted(agg.items()):
             w.writerow(list(k) + [int(a[c]) for c in cols])
+    with open(os.path.join(os.path.dirname(out), "age_at_death.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["publisher", "age", "n"])
+        for (pub, age), n in sorted(ages.items()):
+            w.writerow([pub, age, n])
     print("wrote", out, sum(a["n"] for a in agg.values()), "notices")
 
 

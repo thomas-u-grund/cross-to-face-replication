@@ -6,7 +6,7 @@ models can be fitted as binomial GLMs with the cell as the unit and the notice
 as the trial - which is algebraically identical to notice-level logistic
 regression with publisher fixed effects, and runs in a second instead of an hour.
 """
-import csv, glob, os, re, sys
+import collections, csv, glob, os, re, sys
 from collections import defaultdict
 
 csv.field_size_limit(sys.maxsize)
@@ -53,6 +53,7 @@ def region(p):
 def main():
     os.makedirs(OUT, exist_ok=True)
     cell = defaultdict(lambda: defaultdict(int))
+    rep = defaultdict(collections.Counter)   # year -> letters-only text start of Islamic matches -> notices
 
     for f in glob.glob(os.path.join(PROJ, "work", "vision", "*", "vision_*.csv")):
         pub = os.path.basename(os.path.dirname(f))
@@ -78,6 +79,8 @@ def main():
             for k, rx in FAITH.items():
                 if rx.search(tw):
                     c["f_" + k] += 1
+                    if k == "islam":
+                        rep[yr][re.sub(r"[^a-zäöüß]", "", tw.lower())[:200]] += 1
             t = raw.strip()
             if t and not t.startswith("__ERROR__"):
                 c["txt_n"] += 1
@@ -104,6 +107,13 @@ def main():
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader(); w.writerows(rows)
+
+    # Table S11 note: the largest group of identical texts among each year's Islamic matches
+    with open(os.path.join(OUT, "islam_repeats.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["year", "matches", "largest_identical"])
+        for yr in sorted(rep):
+            w.writerow([yr, sum(rep[yr].values()), max(rep[yr].values())])
 
     pubs = {r["publisher"] for r in rows}
     print(f"panel: {len(rows)} publisher-year cells, {len(pubs)} publishers, "

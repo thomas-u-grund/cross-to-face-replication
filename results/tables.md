@@ -223,6 +223,9 @@ Across the 13 rows, the within-strata share ranges from 74.6% to 85.2%. When pro
 are named, the iconography gap between named and not named is 6.0 points in 2010
 (50.3% vs 44.2%) and 4.8 points in 2025 (22.2% vs 17.4%).
 
+Catholic ritual vocabulary, within-strata share for the same rows: 93.7, 89.3, 89.1, 90.0,
+89.4, 92.4, 92.3, 92.3, 91.5, 89.5, 92.9, 92.0 and 93.5%.
+
 ## Section 3.1. Deaths in the covered districts
 
 A district is covered throughout if the 17 balanced-panel outlets place at least one notice

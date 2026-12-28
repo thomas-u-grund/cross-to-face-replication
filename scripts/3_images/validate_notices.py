@@ -15,6 +15,10 @@ Inputs, read from the project root:
     work/training/strata_notices.csv    period, rel, por, population (from sample.py)
     data/images/<outlet>/<year>/<image_filename>
 Writes work/training/validation_notices.csv and prints Table 2.
+
+Also compares the pipeline with the reference classification on the 6,000 test notices of
+sample.py (work/training/test_notices.csv, 2,000 per period): agreement and Cohen's kappa
+for the Christian symbol, the portrait and any graphic, by period.
 """
 import os, sys, time
 import numpy as np
@@ -60,6 +64,27 @@ def rates(x, pop, pc, tc):
     return tp / (tp + fn), tn / (tn + fp), (tp + fp) / w.sum(), (tp + fn) / w.sum()
 
 
+def kappa(a, b):
+    a, b = np.asarray(a, int), np.asarray(b, int)
+    po = (a == b).mean()
+    pe = a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean())
+    return (po - pe) / (1 - pe) if pe < 1 else float("nan")
+
+
+def agreement(probe):
+    te = pd.read_csv(os.path.join(W, "test_notices.csv"))
+    new = pipeline(te, probe)
+    print("\nAgreement with the reference classification, 6,000 test notices")
+    for per, idx in te.groupby("period").groups.items():
+        r, n = te.loc[idx], new.loc[idx]
+        out = []
+        for lab, a, b in (("Christian symbol", r.p_relig >= .5, n.p_relig >= .5),
+                          ("portrait", r.n_F > 0, n.n_F > 0),
+                          ("any graphic", r.has_graphic == 1, n.has_graphic == 1)):
+            out.append(f"{lab}: agreement {(a.values == b.values).mean():.2f} kappa {kappa(a, b):.2f}")
+        print(f"  {per}: " + "; ".join(out))
+
+
 def main():
     probe = load_probe(os.environ.get("PROBE", os.path.join(HERE, "..", "..", "model", "probe.pkl")))
     rec = pd.read_csv("data/validation/notice_sample.csv")
@@ -91,3 +116,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    agreement(load_probe(os.environ.get("PROBE", os.path.join(HERE, "..", "..", "model", "probe.pkl"))))

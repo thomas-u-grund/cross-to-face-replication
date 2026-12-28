@@ -67,6 +67,10 @@ for who in ("model",):
                 "corr_2020_25": round(100 * c1, 1), "corr_ratio": round(c1 / c0, 2),
                 "ci": [round(float(np.nanpercentile(ratios, 2.5)), 2), round(float(np.nanpercentile(ratios, 97.5)), 2)],
                 "share_draws_steepen": round(float(np.mean(ratios < rawratio)), 2)}
+    # with perfect final-period specificity: corrected 2020-25 prevalence, and the final-period
+    # sensitivity at which the corrected series would be flat
+    t1["S4"]["corr_2020_25_perfect_spec"] = round(100 * raw["2020-25"] / z["sens"], 1)
+    t1["S4"]["sens_for_flat_series"] = round(raw["2020-25"] / c0, 2)
     R[who] = t1
 json.dump(R, open(out, "w"), indent=1)
 print(json.dumps(R, indent=1))

@@ -14,7 +14,7 @@ Elements:
   s8           Table S8 rows 1-13 and the producer-named comparison of section 6.2
 The two excluded portals (rz_trauer_de, www_trauer_lueneburg_de) are dropped throughout.
 """
-import json, math, os, sys
+import glob, json, math, os, sys
 import numpy as np
 import pandas as pd
 
@@ -168,11 +168,11 @@ except FileNotFoundError as ex:
 
 
 # ---------------------------------------------------------------- Table S8 (Kitagawa)
-def kitagawa(cells, strata_col, y0, y1, min_n=30):
+def kitagawa(cells, strata_col, y0, y1, min_n=30, out="relig"):
     """cells: rows with year, stratum, n, relig. y0/y1: lists of years (pooled endpoints).
     Strata with >= min_n notices at both endpoints. Returns start, end, delta, within share, k, n."""
-    a = cells[cells.year.isin(y0)].groupby(strata_col)[["n", "relig"]].sum()
-    z = cells[cells.year.isin(y1)].groupby(strata_col)[["n", "relig"]].sum()
+    a = cells[cells.year.isin(y0)].groupby(strata_col)[["n", out]].sum().rename(columns={out: "relig"})
+    z = cells[cells.year.isin(y1)].groupby(strata_col)[["n", out]].sum().rename(columns={out: "relig"})
     k = a.index.intersection(z.index)
     k = [s for s in k if a.loc[s, "n"] >= min_n and z.loc[s, "n"] >= min_n]
     a, z = a.loc[k], z.loc[k]
@@ -223,6 +223,52 @@ for p in bal:
 s8["row13_within_each_outlet"] = {"start": r3(st / vol.sum()), "end": r3(en / vol.sum()),
                                   "within_pct": r3(100 * num / den), "delta_weighted": r3(den / vol.sum())}
 R["s8"] = s8
+
+# ---------------------------------------------------------------- Table S8, Catholic ritual vocabulary
+v8 = {"row1_main_6strata": kitagawa(ec, "cohort", [2010], [2025], min_n=0, out="cath_rit")}
+if "rb" in dir():
+    for name, cells, col, y0, y1 in (("row2_10yr", rb, "b10", [2010], [2025]), ("row3_5yr", rb, "birth5", [2010], [2025]),
+                                     ("row4_10yr_pooled", rb, "b10", P0, P1), ("row5_5yr_pooled", rb, "birth5", P0, P1),
+                                     ("row6_death_notices", rb[rb.genre == "todesanzeige"], "birth5", P0, P1),
+                                     ("row7_died_this_year", rb[rb.died_this_year == 1], "birth5", P0, P1),
+                                     ("row8_both", rb[(rb.genre == "todesanzeige") & (rb.died_this_year == 1)], "birth5", P0, P1),
+                                     ("row9_producer_named", rb[rb.has_producer == 1], "birth5", P0, P1),
+                                     ("row10_not_named", rb[rb.has_producer == 0], "birth5", P0, P1)):
+        v8[name] = kitagawa(cells, col, y0, y1, out="cath_rit")
+v8["row11_balanced"] = kitagawa(eb, "cohort", [2010], [2025], min_n=0, out="cath_rit")
+num = den = 0.0
+for p in bal:
+    k = kitagawa(ec[ec.publisher == p], "cohort", [2010], [2025], min_n=0, out="cath_rit")
+    if k["delta"] in (None, 0):
+        continue
+    num += vol[p] * k["delta"] * k["within_pct"] / 100; den += vol[p] * k["delta"]
+v8["row13_within_each_outlet"] = {"within_pct": r3(100 * num / den), "delta_weighted": r3(den / vol.sum())}
+R["s8_vocabulary"] = v8
+
+# ---------------------------------------------------------------- style of the notice (section 6.5), balanced panel
+st = e[e.publisher.isin(bal)].groupby("year")[["n", "chars", "words", "uniq", "boiler_sum"]].sum()
+R["style"] = {str(yr): {"chars": r3(r.chars / r.n), "words": r3(r.words / r.n), "type_token": r3(r.uniq / r.words),
+                        "boilerplate": r3(r.boiler_sum / r.n)} for yr, r in st.loc[[2010, 2020, 2021, 2025]].iterrows()}
+p2021 = st.loc[[2020, 2021]].sum()
+R["style"]["2020-21"] = {"chars": r3(p2021.chars / p2021.n), "boilerplate": r3(p2021.boiler_sum / p2021.n)}
+
+# ---------------------------------------------------------------- age at death and birth-year availability (section 4.3)
+ag = rd("age_at_death.csv")
+cum = ag.groupby("age").n.sum().sort_index().cumsum()
+R["median_age_at_death"] = int(cum.index[cum.searchsorted(cum.iloc[-1] / 2)])
+gt = rd("genre_cells.csv")
+gt = gt[gt.genre == "todesanzeige"].groupby("year")[["has_birth", "n"]].sum()
+R["todesanzeige_birth_year_slope_pp"] = r3(np.polyfit(gt.index, 100 * gt.has_birth / gt.n, 1)[0])
+
+# ---------------------------------------------------------------- repeated Islamic listing (S13)
+R["islam_repeats"] = pd.read_csv(os.path.join(A, "islam_repeats.csv")).set_index("year").loc[2010].to_dict()
+
+# ---------------------------------------------------------------- crawl: search pages per outlet (S8)
+sp = {}
+for f in glob.glob("data/catalogues/*/*/search_page_log_*.csv"):
+    pub = f.split(os.sep)[-3]
+    sp[pub] = sp.get(pub, 0) + sum(1 for _ in open(f, encoding="utf-8", errors="replace")) - 1
+R["search_pages"] = dict(sorted(sp.items(), key=lambda kv: kv[1]))
 
 # ---------------------------------------------------------------- deaths in covered districts (section 3.1)
 # Eurostat demo_r_magec3 (deaths, NUTS 3, both sexes, all ages), saved by run_analysis.sh.

@@ -129,7 +129,7 @@ Seeds:
 | Figure 3 | `4_analysis/paper_numbers.py` | `results/figures/fig3_cohorts.png` |
 | Figure 4 | `4_analysis/draw_relation.py` | `results/figures/fig4_producers.png` |
 | Table 1, Table S1 | `3_images/train_probe.py` | printed; `work/training/eval_handcoded_cv.csv` |
-| Table 2 | `3_images/validate_notices.py` | printed |
+| Table 2; agreement with the reference classification (6,000 notices) | `3_images/validate_notices.py` | printed |
 | Table 3 (lexicons) | patterns `TEXT` in `4_analysis/build_panel.py` | — |
 | Tables 4, 5, S5 | `4_analysis/build_panel.py`, `analyse_trends.py` | `work/logs/analyse_trends.txt` |
 | Table 6, Table S8 row 12 | `4_analysis/enrich_panel.py`, `decompose_fixed.py` | `work/logs/decompose_fixed.txt` |
@@ -145,6 +145,7 @@ Seeds:
 | S13 terciles, attrition | `4_analysis/placed_pass.py`, `paper_numbers.py` | `paper_numbers.json` |
 | District range; deaths in covered districts (section 3.1) | `4_analysis/place_pass.py`, `paper_numbers.py` | `paper_numbers.json` |
 | Deduplicated corpus (section 3.2) | `4_analysis/dedup_check.py` | `work/logs/dedup_check.txt` |
+| Median age at death, birth-year availability, style measures, search pages, repeated listing | `4_analysis/robust_pass.py`, `build_panel.py`, `paper_numbers.py` | `paper_numbers.json` |
 | Second-person validation (section 6.1) | `2_ocr/address_sample.py`, `4_analysis/paper_numbers.py` | `paper_numbers.json` |
 | Authorship | `4_analysis/authorship_pass.py`, `analyse_authorship.py` | `work/logs/analyse_authorship.txt` |
 | Outlet slopes and their correlation | `4_analysis/analyse_comovement.py` | `work/logs/analyse_comovement.txt` |
@@ -153,3 +154,6 @@ Seeds:
 
 Table S7 summarises the publishers' written answers about technical and price changes; it is
 not computed.
+
+Figures the paper cites from outside sources: deaths in Germany (Statistisches Bundesamt) and
+the notice volumes two portals report for themselves (about 17,800 and 4,700).

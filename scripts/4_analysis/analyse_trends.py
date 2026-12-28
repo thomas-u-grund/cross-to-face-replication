@@ -171,3 +171,11 @@ for out in ("cath_rit", "transcend", "clergy", "second"):
     mt = fit(tx, out, Xt, f"{out} ~ year + publisher FE")
     show(mt, Xt.columns, only=["yr_c"])
     print(f"  fifteen-year odds multiplier x{np.exp(15 * mt.params['yr_c']):.2f}")
+
+# Catholic ritual vocabulary without the pandemic years 2020-21
+tn = tx[~tx.year.isin([2020, 2021])]
+Xn = pd.concat([pd.DataFrame({"yr_c": tn.yr_c.values}, index=tn.index),
+                pd.get_dummies(tn.publisher, prefix="pub", drop_first=True).astype(float)], axis=1)
+mn = fit(tn, "cath_rit", Xn, "cath_rit ~ year + publisher FE, without 2020-21")
+show(mn, Xn.columns, only=["yr_c"])
+print(f"  fifteen-year odds multiplier x{np.exp(15 * mn.params['yr_c']):.2f}")

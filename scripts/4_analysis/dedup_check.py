@@ -18,9 +18,14 @@ EXCL = {"rz_trauer_de", "www_trauer_lueneburg_de"}
 VIS, MEM = sys.argv[1], sys.argv[2]
 # Image file names repeat across outlets (the same notice sold to several portals), so a
 # notice is identified by outlet, year and file name.
-mem = pd.read_csv(MEM, usecols=["publisher", "year", "image_filename", "is_canonical"])
+mem = pd.read_csv(MEM, usecols=["cluster_id", "publisher", "year", "image_filename", "is_canonical"])
 canon = set(zip(*[mem.loc[mem.is_canonical == 1, c] for c in ("publisher", "year", "image_filename")]))
-del mem
+mx = mem[~mem.publisher.isin(EXCL)]
+cpub = mx[mx.is_canonical == 1].set_index("cluster_id").publisher
+dups = mx[mx.is_canonical == 0]
+print(f"text duplicates: {len(mx):,} records, {len(dups):,} removed ({100 * len(dups) / len(mx):.1f}%), "
+      f"{100 * (dups.cluster_id.map(cpub) == dups.publisher).mean():.1f}% of them in the same outlet as the kept record")
+del mem, mx, dups, cpub
 rows = []
 for f in sorted(glob.glob(os.path.join(VIS, "*", "vision_*.csv"))):
     pub = os.path.basename(os.path.dirname(f))
