@@ -19,7 +19,7 @@ TILES = {
         (31, "praying hands"), (12, "angel"),
     ],
     "Secular and personal": [
-        (78, "rose"), (92, "tree"), (310, "dove"), (91, "sunrise"),
+        (78, "rose"), (92, "tree"), (184, "dove"), (91, "sunrise"),
         (238, "anchor"), (480, "stars"), (23, "miners' hammers"), (33, "treble clef"),
     ],
 }
