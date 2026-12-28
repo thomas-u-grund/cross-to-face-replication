@@ -16,6 +16,7 @@ which script writes which table). Aggregates only.
 | 2010–14 | 0.925 | 1.000 | 1.000 | 0.998 |
 | 2015–19 | 0.912 | 0.996 | 0.982 | 0.988 |
 | 2020–25 | 0.875 | 0.997 | 0.975 | 0.983 |
+| All periods | 0.907 | 0.997 | 0.987 | 0.991 |
 
 ## Table 2. Notice-level validation (292 coded notices)
 
@@ -71,17 +72,20 @@ fixed effects and outlet-clustered standard errors.
 
 The intervals overlap for every pair of groups.
 
-## Table 8. Kitagawa decomposition within producer groups (iconography)
+## Table 8. Kitagawa decomposition within producer groups
 
-| Producer group | 2010–12 | 2023–25 | Change (pp) | Within strata (%) |
-|---|---|---|---|---|
-| Spouse | 41.8% | 16.9% | −24.9 | 84.3 |
-| Siblings | 55.3% | 24.9% | −30.4 | 70.6 |
-| Spouse and descendants | 46.5% | 21.1% | −25.4 | 84.0 |
-| Descendants | 50.5% | 25.1% | −25.4 | 84.6 |
+| Producer group | Outcome | 2010–12 | 2023–25 | Change (pp) | Within strata (%) |
+|---|---|---|---|---|---|
+| Spouse | Iconography | 41.8% | 16.9% | −24.9 | 84.3 |
+| Spouse | Vocabulary | 19.7% | 6.6% | −13.1 | 96.8 |
+| Siblings | Iconography | 55.3% | 24.9% | −30.4 | 70.6 |
+| Siblings | Vocabulary | 32.1% | 11.4% | −20.7 | 79.4 |
+| Spouse and descendants | Iconography | 46.5% | 21.1% | −25.4 | 84.0 |
+| Descendants | Iconography | 50.5% | 25.1% | −25.4 | 84.6 |
+| Descendants | Vocabulary | 25.9% | 10.9% | −15.0 | 90.6 |
 
 With single-year endpoints, the within-strata share is 92.5% for spouses and 85.9% for
-siblings.
+siblings. Vocabulary here also counts *Jahresgedächtnis*.
 
 ## Table 9. Christian symbols and portraits in one notice
 
@@ -131,15 +135,18 @@ decline in 36% of draws.
 | 2019 | 83.1 | 32.6 | 42.1 | 10.4 | 46.9 |
 | 2025 | 83.6 | 44.0 | 49.8 | 11.6 | 52.9 |
 
-## Table S4. Christian iconography by genre
+## Table S4. Genre composition and within-genre trend
 
-| Genre | Christian | 2010 → 2025 (ratio of shares) |
-|---|---:|---:|
-| Todesanzeige | 27.6% | ×0.39 |
-| Unclassified | 18.6% | ×0.40 |
-| Danksagung | 22.4% | ×0.57 |
-| Jahrgedenken | 20.5% | ×0.41 |
-| Nachruf | 4.2% | ×0.93 |
+| Genre | Share | Share 2010 | Share 2025 | Christian | Birth year stated | 2010 → 2025 |
+|---|---:|---:|---:|---:|---:|---:|
+| Todesanzeige | 48.7% | 51.9% | 53.3% | 27.6% | 83.0% | ×0.39 |
+| Unclassified | 21.1% | 20.0% | 21.0% | 18.6% | 46.7% | ×0.40 |
+| Danksagung | 17.9% | 16.7% | 15.4% | 22.4% | 32.8% | ×0.57 |
+| Jahrgedenken | 6.8% | 6.1% | 4.2% | 20.5% | 41.9% | ×0.41 |
+| Nachruf | 5.6% | 5.3% | 6.0% | 4.2% | 10.0% | ×0.93 |
+
+Share 2010 and Share 2025 are for the balanced panel of 17 outlets. The last column is the
+ratio of the 2025 to the 2010 Christian share.
 
 ## Table S5. Christian iconography trend, main specification
 

@@ -251,6 +251,16 @@ g3 = rd("genre_cells.csv")
 g3 = g3[g3.year.isin([2010, 2016, 2019, 2025])].groupby(["year", "genre"])[["has_birth", "n"]].sum()
 R["tableS3"] = {f"{y}_{gname}": r3(100 * r.has_birth / r.n) for (y, gname), r in g3.iterrows()}
 
+# ---------------------------------------------------------------- Table S4: genre shares
+g4 = rd("genre_cells.csv")
+t4 = g4.groupby("genre")[["n", "has_birth"]].sum()
+gb = g4[g4.publisher.isin(bal)]
+R["tableS4_shares"] = {gname: {"share": r3(100 * t4.loc[gname, "n"] / t4.n.sum()),
+                               "share_2010_balanced": r3(100 * gb[(gb.year == 2010) & (gb.genre == gname)].n.sum() / gb[gb.year == 2010].n.sum()),
+                               "share_2025_balanced": r3(100 * gb[(gb.year == 2025) & (gb.genre == gname)].n.sum() / gb[gb.year == 2025].n.sum()),
+                               "birth_year_stated": r3(100 * t4.loc[gname, "has_birth"] / t4.loc[gname, "n"])}
+                       for gname in t4.index}
+
 # ---------------------------------------------------------------- Table S6: outlets
 HERE = os.path.dirname(os.path.abspath(__file__))
 crawl = pd.read_csv("data/logs/overall_pipeline_summary.csv")
