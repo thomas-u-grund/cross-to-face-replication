@@ -1,0 +1,41 @@
+publisher,seat,matched_gemeinde,bundesland,east_west,confidence,kath_pct,ev_pct,christian_pct
+az_trauer_de,Aachen,"Aachen, Stadt",NW,West,high,37.7,12.6,50.3
+gedenken_freiepresse_de,Chemnitz,"Chemnitz, Stadt",SN,East,high,2.2,10.6,12.8
+hamburgertrauer_de,Hamburg,"Hamburg, Freie und Hansestadt",HH,West,high,8.5,22.0,30.5
+harztrauer_de,Goslar,"Goslar, Stadt",NI,West,low,11.4,40.7,52.1
+rz_trauer_de,Koblenz,"Koblenz, Stadt",RP,West,high,40.3,15.6,55.9
+saarbruecker_zeitung_trauer_de,Saarbrücken,"Saarbrücken, Landeshauptstadt",SL,West,high,34.2,19.8,54.0
+sich_erinnern_de,,,NW,West,multi,,,
+trauer38_de,Braunschweig,"Braunschweig, Stadt",NI,West,high,12.0,31.7,43.7
+trauer_anzeigen_de,,,,,unassignable,,,
+trauer_flz_de,Ansbach,Ansbach,BY,West,high,19.8,42.4,62.2
+trauer_ga_de,Bonn,"Bonn, Stadt",NW,West,high,30.8,17.5,48.3
+trauer_hersfelder_zeitung_de,Bad Hersfeld,"Bad Hersfeld, Kreisstadt",HE,West,high,12.6,40.5,53.1
+trauer_hna_de,Kassel,"Kassel, documenta-Stadt",HE,West,high,11.9,31.2,43.1
+trauer_in_nrw_de,,,NW,West,multi,,,
+trauer_in_thueringen_de,Erfurt,"Erfurt, Stadt",TH,East,high,6.2,11.5,17.7
+trauer_kreiszeitung_de,Syke,"Syke, Stadt",NI,West,medium,6.1,41.0,47.1
+trauer_mannheimer_morgen_de,Mannheim,"Mannheim, Universitätsstadt",BW,West,high,23.7,18.9,42.6
+trauer_merkur_de,München,"München, Landeshauptstadt",BY,West,high,27.2,10.0,37.2
+trauer_nn_de,Nürnberg,Nürnberg,BY,West,high,20.8,23.5,44.3
+trauer_nordkurier_de,Neubrandenburg,"Neubrandenburg, Vier-Tore-Stadt",MV,East,high,2.8,7.9,10.7
+trauer_nrw,,,NW,West,multi,,,
+trauer_ovb_online_de,Rosenheim,Rosenheim,BY,West,high,38.0,10.3,48.3
+trauer_rheinmain_de,Mainz,"Mainz, Stadt",RP,West,medium,29.1,19.4,48.5
+trauer_rheinpfalz_de,Ludwigshafen am Rhein,"Ludwigshafen am Rhein, Stadt",RP,West,high,22.8,18.1,40.9
+trauer_rp_online_de,Düsseldorf,"Düsseldorf, Stadt",NW,West,high,26.0,15.7,41.7
+trauer_schwaebische_de,Ravensburg,"Ravensburg, Stadt",BW,West,high,43.7,16.2,59.9
+trauer_shz_de,Flensburg,"Flensburg, Stadt",SH,West,high,5.5,37.2,42.7
+trauer_werra_rundschau_de,Eschwege,"Eschwege, Kreisstadt",HE,West,high,11.7,50.4,62.1
+trauer_wlz_online_de,Korbach,"Korbach, Hansestadt, Kreisstadt",HE,West,high,15.7,46.2,61.9
+trauer_wuppertaler_rundschau_de,Wuppertal,"Wuppertal, Stadt",NW,West,high,19.1,24.6,43.7
+trauer_wz_de,Düsseldorf,"Düsseldorf, Stadt",NW,West,medium,26.0,15.7,41.7
+traueranzeigen_lb_de,Ludwigsburg,"Ludwigsburg, Stadt",BW,West,high,19.1,26.7,45.8
+traueranzeigen_noz_de,Osnabrück,"Osnabrück, Stadt",NI,West,high,29.4,26.5,55.9
+trauerinberlin_de,Berlin,"Berlin, Stadt",BE,Mixed,high,7.6,13.6,21.2
+volksfreund_trauer_de,Trier,"Trier, Stadt",RP,West,high,52.0,10.9,62.9
+www_trauer_lueneburg_de,Lüneburg,"Lüneburg, Hansestadt",NI,West,high,7.4,35.6,43.0
+www_trauer_ms,Münster,"Münster, Stadt",NW,West,high,42.3,18.4,60.7
+www_trauerundgedenken_de,Heilbronn,"Heilbronn, Universitätsstadt",BW,West,high,18.8,25.2,44.0
+www_wirtrauern_de,Köln,"Köln, Stadt",NW,West,high,30.1,13.5,43.6
+www_zvw_trauer_de,Waiblingen,"Waiblingen, Stadt",BW,West,high,19.9,26.7,46.6

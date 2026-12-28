@@ -1,0 +1,246 @@
+<title>Death Notice Coder</title>
+<style>
+:root{
+  --bg:#f7f6f3; --panel:#ffffff; --ink:#1c1b19; --ink-2:#55514b; --ink-3:#8b857c;
+  --line:#e2ded6; --accent:#8a5a2b; --accent-soft:#f0e6da; --tile:#ffffff;
+  --on-bg:#2f6b4f; --on-ink:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16151a; --panel:#1e1d23; --ink:#eceae6; --ink-2:#b4afa6; --ink-3:#7d786f;
+    --line:#302e36; --accent:#d2a06a; --accent-soft:#2c2620; --tile:#f4f2ee;
+    --on-bg:#5aa47f; --on-ink:#10140f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16151a; --panel:#1e1d23; --ink:#eceae6; --ink-2:#b4afa6; --ink-3:#7d786f;
+  --line:#302e36; --accent:#d2a06a; --accent-soft:#2c2620; --tile:#f4f2ee;
+  --on-bg:#5aa47f; --on-ink:#10140f;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+  font:15px/1.55 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  padding-block:28px;padding-left:16px;padding-right:16px;margin:0}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;
+  justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font-size:20px;margin:0;letter-spacing:.01em}
+.sub{color:var(--ink-3);font-size:13px}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:20px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.count{color:var(--ink-3);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tile{width:170px;height:170px;background-color:var(--tile);background-repeat:no-repeat;
+  border:1px solid var(--line);border-radius:6px;flex:0 0 auto}
+.ask{font-size:15px;color:var(--ink-2);text-align:center;max-width:56ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;max-width:560px}
+button{font:inherit;font-size:14.5px;padding:12px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;
+  display:flex;justify-content:space-between;gap:10px;align-items:center}
+button:hover{border-color:var(--accent);background:var(--accent-soft)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--on-bg);color:var(--on-ink);border-color:var(--on-bg)}
+button[aria-pressed="true"] kbd{color:var(--on-ink);border-color:rgba(255,255,255,.4)}
+kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-3);
+  border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:var(--bg)}
+.next{max-width:560px;width:100%;justify-content:center;background:var(--accent);
+  color:#fff;border-color:var(--accent);font-size:15px;padding:13px}
+.next:hover{background:var(--accent);filter:brightness(1.08)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;
+  align-items:center;width:100%;max-width:560px}
+.ghost{background:none;border:none;color:var(--ink-3);font-size:13px;padding:6px 2px;
+  text-decoration:underline;text-underline-offset:3px;display:inline;width:auto}
+.ghost:hover{color:var(--accent);background:none}
+.done{text-align:center;padding:14px 0}
+textarea{width:100%;height:170px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+.note{font-size:13px;color:var(--ink-3);max-width:64ch}
+@media (max-width:540px){.opts{grid-template-columns:1fr}.tile{width:132px;height:132px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Death Notice Coder</h1>
+      <div class="sub">Notice-level validation of the visual classifier</div>
+    </div>
+    <div class="count" id="count">—</div>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+
+  <div class="stage" id="stage">
+    <div class="ask">
+      Every graphic element this notice contains is shown below; no text is displayed.
+      Tick each kind that appears, then continue. More than one may apply.
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="opts" id="opts"></div>
+    <button class="next" id="next">Next notice <kbd>Enter</kbd></button>
+    <div class="row">
+      <button class="ghost" id="back">&larr; previous</button>
+      <button class="ghost" id="skip">too unclear to call &rarr;</button>
+    </div>
+  </div>
+
+  <details>
+    <summary class="sub" style="cursor:pointer">What counts as which</summary>
+    <p class="note"><strong>Religious symbol</strong> — cross or crucifix, praying hands,
+    church, angel, rosary, chalice, Star of David, crescent. A dove counts when it reads as
+    religious rather than ornamental. Wheat or roses arranged <em>with</em> a cross are
+    religious; tick the plant box too if both are clearly present.</p>
+    <p class="note"><strong>Portrait</strong> — a photograph of a person, or a drawn or
+    painted likeness.</p>
+    <p class="note"><strong>Plant</strong> — flowers, roses, wheat, leaves, branches, trees.
+    <strong>Bird</strong> — any bird, including a dove read as ornamental.
+    <strong>Landscape or sky</strong> — horizons, clouds, sunsets, water, mountains, paths.
+    <strong>Emblem or logo</strong> — a club crest, company mark, union or fire-brigade badge.
+    <strong>Other</strong> — anything real but none of the above: candles, hearts, musical
+    notes, hands, abstract rules and ornaments.</p>
+    <p class="note">Judge the notice as a whole: if any tile shows a cross, tick religious.
+    If a tile is not a graphic at all — stray text, a smudge, a scan artefact — leave it out
+    of your judgement, and use <em>too unclear to call</em> only if that is all you can see.</p>
+  </details>
+
+  <div id="exportArea" hidden>
+    <div class="done"><strong>All 300 coded.</strong> Copy the results and send them back.</div>
+    <div class="row"><button id="copy">Copy results</button>
+      <button class="ghost" id="reset">start over</button></div>
+    <textarea id="out" readonly></textarea>
+  </div>
+</div>
+
+<script>
+const KEY='notice-coder-v2';
+const CLASSES=[
+  {k:'relig',  label:'Religious symbol', key:'1'},
+  {k:'portrait',label:'Portrait',        key:'2'},
+  {k:'plant',  label:'Plant or flower',  key:'3'},
+  {k:'bird',   label:'Bird',             key:'4'},
+  {k:'sky',    label:'Landscape or sky', key:'5'},
+  {k:'emblem', label:'Emblem or logo',   key:'6'},
+  {k:'other',  label:'Other graphic',    key:'7'},
+  {k:'none',   label:'No graphic at all',key:'0'}
+];
+let META=null, pos=0, codes={}, cur={};
+
+try{
+  const s=localStorage.getItem(KEY);
+  if(s){const o=JSON.parse(s); codes=o.codes||{}; pos=o.pos||0;}
+  else{ // carry over anything coded under the earlier two-question version
+    const old=localStorage.getItem('notice-coder-v1');
+    if(old){const o=JSON.parse(old);
+      Object.entries(o.codes||{}).forEach(([i,v])=>{
+        if(v==='skip'){codes[i]='skip';return;}
+        const s=[]; if(v[0]==='1')s.push('relig'); if(v[1]==='1')s.push('portrait');
+        codes[i]=s.join(',');});
+      pos=o.pos||0;}
+  }
+}catch(e){}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({codes,pos}));}catch(e){}}
+
+fetch('meta_slim.json').then(r=>r.json()).then(m=>{META=m;buildOpts();render();})
+  .catch(()=>{document.querySelector('.ask').textContent='Could not load the sample data.';});
+
+function buildOpts(){
+  const box=document.getElementById('opts');
+  CLASSES.forEach(c=>{
+    const b=document.createElement('button');
+    b.dataset.k=c.k; b.setAttribute('aria-pressed','false');
+    b.innerHTML=`<span>${c.label}</span><kbd>${c.key}</kbd>`;
+    b.addEventListener('click',()=>toggle(c.k));
+    box.appendChild(b);
+  });
+}
+
+function toggle(k){
+  if(k==='none'){ cur = cur.none ? {} : {none:true}; }
+  else { delete cur.none; cur[k]=!cur[k]; if(!cur[k]) delete cur[k]; }
+  paint();
+}
+
+function paint(){
+  document.querySelectorAll('#opts button').forEach(b=>
+    b.setAttribute('aria-pressed', cur[b.dataset.k] ? 'true':'false'));
+}
+
+function render(){
+  const total=META.order.length;
+  if(pos>=total){finish();return;}
+  document.getElementById('exportArea').hidden=true;
+  document.getElementById('stage').style.display='';
+  const it=META.items[META.order[pos]];
+  const box=document.getElementById('tiles'); box.innerHTML='';
+  const T=META.tile, cols=META.cols, per=META.per_sheet, scale=170/T;
+  for(let j=0;j<it.n;j++){
+    const t=it.t+j, sheet=Math.floor(t/per), k=t%per;
+    const d=document.createElement('div'); d.className='tile';
+    d.setAttribute('style',
+      `background-image:url('sheet${sheet}.jpg');`+
+      `background-size:${cols*T*scale}px auto;`+
+      `background-position:${-(k%cols)*T*scale}px ${-Math.floor(k/cols)*T*scale}px;`);
+    box.appendChild(d);
+  }
+  const prev=codes[it.i];
+  cur={};
+  if(prev && prev!=='skip') prev.split(',').filter(Boolean).forEach(k=>cur[k]=true);
+  paint();
+  document.getElementById('count').textContent=`${pos+1} of ${total}`;
+  document.getElementById('bar').style.width=(100*pos/total)+'%';
+  document.getElementById('back').style.visibility=pos?'visible':'hidden';
+}
+
+function advance(v){
+  const it=META.items[META.order[pos]];
+  codes[it.i]=v; pos++; save(); render();
+}
+function next(){
+  const sel=Object.keys(cur);
+  if(!sel.length) return;            // nothing ticked: do not advance silently
+  advance(sel.join(','));
+}
+
+document.getElementById('next').addEventListener('click',next);
+document.getElementById('skip').addEventListener('click',()=>advance('skip'));
+document.getElementById('back').addEventListener('click',()=>{
+  if(pos>0){pos--;save();render();}});
+
+addEventListener('keydown',e=>{
+  if(!document.getElementById('exportArea').hidden) return;
+  const c=CLASSES.find(x=>x.key===e.key);
+  if(c){e.preventDefault(); toggle(c.k); return;}
+  if(e.key==='Enter'){e.preventDefault(); next();}
+  else if(e.key==='ArrowLeft'){e.preventDefault(); if(pos>0){pos--;save();render();}}
+});
+
+function finish(){
+  document.getElementById('stage').style.display='none';
+  document.getElementById('exportArea').hidden=false;
+  document.getElementById('bar').style.width='100%';
+  document.getElementById('count').textContent='complete';
+  const keys=CLASSES.filter(c=>c.k!=='none').map(c=>c.k);
+  const lines=['idx\t'+keys.join('\t')+'\tnone'];
+  META.items.forEach(it=>{
+    const v=codes[it.i];
+    if(v===undefined) return;
+    if(v==='skip'){lines.push(it.i+'\t'+keys.map(()=>'NA').join('\t')+'\tNA'); return;}
+    const set=new Set(v.split(','));
+    lines.push(it.i+'\t'+keys.map(k=>set.has(k)?'1':'0').join('\t')+'\t'+(set.has('none')?'1':'0'));
+  });
+  document.getElementById('out').value=lines.join('\n');
+}
+
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('out');
+  try{await navigator.clipboard.writeText(t.value);}
+  catch(e){t.select();document.execCommand('copy');}
+  const b=document.getElementById('copy'),o=b.textContent;
+  b.textContent='Copied'; setTimeout(()=>b.textContent=o,1200);
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  if(!confirm('Discard all codes and start from the beginning?')) return;
+  codes={};pos=0;cur={};save();render();
+});
+</script>
