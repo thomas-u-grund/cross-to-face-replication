@@ -212,13 +212,16 @@ except FileNotFoundError as ex:
 eb = ec[ec.publisher.isin(bal)]
 s8["row11_balanced"] = kitagawa(eb, "cohort", [2010], [2025], min_n=0)
 vol = pan[pan.publisher.isin(bal)].groupby("publisher").n.mean()
-num = den = 0.0
+num = den = st = en = 0.0
 for p in bal:
     k = kitagawa(ec[ec.publisher == p], "cohort", [2010], [2025], min_n=0)
     if k["delta"] in (None, 0):
         continue
     num += vol[p] * k["delta"] * k["within_pct"] / 100; den += vol[p] * k["delta"]
-s8["row13_within_each_outlet"] = {"within_pct": r3(100 * num / den), "delta_weighted": r3(den / vol.sum())}
+    st += vol[p] * k["start"]; en += vol[p] * k["end"]
+# start, end and change are outlet-volume-weighted means of each outlet's values
+s8["row13_within_each_outlet"] = {"start": r3(st / vol.sum()), "end": r3(en / vol.sum()),
+                                  "within_pct": r3(100 * num / den), "delta_weighted": r3(den / vol.sum())}
 R["s8"] = s8
 
 # ---------------------------------------------------------------- deaths in covered districts (section 3.1)
